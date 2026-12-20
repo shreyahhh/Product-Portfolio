@@ -15,8 +15,8 @@ A multi-page, film-inspired portfolio for a Product Manager role. Static HTML, C
 | Page | File | What it holds |
 | --- | --- | --- |
 | Home | `index.html` | Intro, hero, selected work, manifesto, stats, page index |
-| Work | `work.html` | The best projects: floating screenshot deck and index list |
-| Project | `project.html?p=<slug>` | One project as a scroll-driven film |
+| Work | `work.html` | The best projects as a stack of big cards with real screens, plus an index list |
+| Project | `project.html?p=<slug>` | A full case study: overview numbers, scroll-driven film, screen-by-screen walkthrough with a zoom viewer, decisions and trade-offs, live links |
 | Journey | `journey.html` | Experience stories as stacking cards, plus timeline |
 | About | `about.html` | Story, principles, toolkit, what fuels me |
 | Lab | `lab.html` | Smaller builds, filterable |
@@ -25,6 +25,8 @@ A multi-page, film-inspired portfolio for a Product Manager role. Static HTML, C
 ## Edit the content
 
 All copy lives in [`content.js`](content.js). Anything in `[square brackets]` is a placeholder still to be filled (rendered dimmed).
+
+Each case study has two parts there: the project entry in `projects` (title, tagline, the four story beats) and a block in `cases` keyed by the same slug (overview, big numbers, screens, decisions). To add a screen, drop an image in `assets/shots/` and add it to that project's `shots`.
 
 ## Run locally
 
