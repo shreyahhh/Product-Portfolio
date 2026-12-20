@@ -343,21 +343,27 @@
   PAGES.work = () => {
     curtainOut();
     $("#work-count").textContent = `(${pad(C.projects.length)})`;
-    const deck = $("#deck");
-    deck.innerHTML = C.projects.map((p) => `<a class="deck-card" href="${projURL(p)}" data-label="${esc(p.title)}" data-cursor="Open"><div class="floater">${mediaHTML(p)}</div></a>`).join("");
-    const cards = $$(".deck-card");
-    utils.set(cards, { opacity: 0, translateY: 120 });
-    const dIO = new IntersectionObserver((en) => { if (!en[0].isIntersecting) return; dIO.disconnect();
-      animate(cards, { opacity: [0, 1], translateY: [120, 0], duration: 1400, delay: stagger(130, { start: START }), ease: "outExpo" });
-      if (!nomo()) cards.forEach((c, i) => animate($(".floater", c), { translateY: [0, i % 2 ? 16 : -16], duration: 3200 + i * 450, alternate: true, loop: true, ease: "inOutSine" }));
-    }, { threshold: 0.15 });
-    dIO.observe(deck);
-    const par = cards.map((c, i) => ({ c, d: 0.6 + (i % 3) * 0.5, a: createAnimatable(c, { x: 900, y: 900, rotateX: 900, rotateY: 900, ease: "out(3)" }) }));
-    addEventListener("pointermove", (e) => {
-      const r = deck.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight || nomo()) return;
-      const nx = e.clientX / innerWidth - 0.5, ny = (e.clientY - r.top) / r.height - 0.5;
-      par.forEach(({ a, d }) => { a.x(-nx * 46 * d); a.y(-ny * 30 * d); a.rotateY(nx * 14 * d); a.rotateX(-ny * 10 * d); });
-    });
+    // the showcase: each project is a big card that stacks over the last as you scroll
+    const total = C.projects.length;
+    $("#shows").innerHTML = C.projects.map((p, i) => {
+      const cs = C.cases[p.slug] || {};
+      const subs = (cs.shots || []).slice(1, 3);
+      const metrics = p.beats[p.beats.length - 1].metrics || [];
+      return `<article class="show" style="--i:${i};--h:${p.hue}">
+        <a class="show-in" href="${projURL(p)}" data-label="${esc(p.title)}" data-cursor="Open">
+          <div class="show-copy rv">
+            <span class="label">${pad(i + 1)} / ${pad(total)} · ${p.year} · ${esc(p.kind)}</span>
+            <h2>${esc(p.title)}</h2>
+            <p class="tag">${esc(p.tagline)}</p>
+            <div class="metrics">${metrics.map((m) => `<span class="chip">${txt(m)}</span>`).join("")}</div>
+            <span class="show-cta">Read the case study <i>↗</i></span>
+          </div>
+          <div class="show-media rv" style="--d:0.12">
+            <div class="sm-main">${mediaHTML(p)}</div>
+            ${subs.map((s, k) => `<div class="sm-sub s${k + 1}"><img src="${s.img}" alt="${esc(s.title)}" loading="lazy" /></div>`).join("")}
+          </div>
+        </a></article>`;
+    }).join("");
 
     const list = $("#list");
     list.innerHTML = C.projects.map((p, i) => `<a class="item rv" href="${projURL(p)}" data-label="${esc(p.title)}" data-i="${i}">
