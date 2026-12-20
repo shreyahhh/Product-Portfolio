@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact | Shreya</title>
+  <meta name="description" content="Get in touch with Shreya about product management roles." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121212'/%3E%3Ctext x='32' y='45' font-size='40' font-family='Arial' font-weight='700' text-anchor='middle' fill='%23ff4b2b'%3ES%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@300;400;500;600;700&family=Instrument+Serif:ital@1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    (function () {
+      var d = document.documentElement, s = sessionStorage, l = localStorage;
+      var t = l.getItem("theme"); if (t) d.setAttribute("data-theme", t);
+      if (l.getItem("motion") === "off") d.classList.add("nomo");
+      if (s.getItem("tn")) d.classList.add("tn");
+
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-page="contact">
+  <div class="curtain" id="curtain"><div class="curtain-label" id="curtain-label"></div><div class="curtain-count">Shreya / Product portfolio</div></div>
+  <div class="grid-lines" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true"><span></span></div>
+
+  <main>
+    <section class="contact">
+      <p class="label" style="margin-bottom:32px">Credits · <b id="open-note">Open to product manager roles</b></p>
+      <h1><span class="ln"><span>Let's make</span></span><span class="ln"><span>the <em>sequel.</em></span></span></h1>
+      <a class="mail magnetic" id="mail" href="#" data-cursor="Write"></a>
+      <div class="contact-row">
+        <div class="links label" id="links"></div>
+        <button class="btn-line" id="replay" type="button">▶ Replay intro</button>
+      </div>
+    </section>
+  </main>
+  <script src="vendor/anime.umd.min.js"></script>
+  <script src="content.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
