@@ -448,12 +448,69 @@
     });
   }
 
+  // click any screen to see it full size, then use the arrows or keys to move between screens
+  function lightbox(shots) {
+    const lb = document.createElement("div");
+    lb.className = "lb"; lb.setAttribute("role", "dialog"); lb.setAttribute("aria-modal", "true"); lb.setAttribute("aria-label", "Screenshot viewer");
+    lb.innerHTML = `<button class="lb-x" aria-label="Close viewer">Close</button>
+      <button class="lb-p" aria-label="Previous screen">←</button><button class="lb-n" aria-label="Next screen">→</button>
+      <figure><img alt="" /><figcaption></figcaption></figure>`;
+    document.body.appendChild(lb);
+    const img = $("img", lb), cap = $("figcaption", lb);
+    let i = 0, isOpen = false, opener = null;
+    const show = (k) => { i = (k + shots.length) % shots.length; img.src = shots[i].img; img.alt = shots[i].title; cap.innerHTML = `<span class="label">${pad(i + 1)} / ${pad(shots.length)}</span>${esc(shots[i].title)}`; };
+    const open = (k, from) => {
+      show(k); isOpen = true; opener = from; lb.classList.add("on"); document.body.classList.add("locked");
+      animate(lb, { opacity: [0, 1], duration: 300, ease: "outQuad" });
+      animate($("figure", lb), { scale: [0.94, 1], translateY: [24, 0], duration: 700, ease: "outExpo" });
+      $(".lb-x", lb).focus();
+    };
+    const close = () => {
+      if (!isOpen) return; isOpen = false; document.body.classList.remove("locked");
+      animate(lb, { opacity: 0, duration: 220, ease: "outQuad", onComplete: () => lb.classList.remove("on") });
+      if (opener) opener.focus();
+    };
+    $$(".wfig").forEach((b) => b.addEventListener("click", () => open(+b.dataset.zoom, b)));
+    $(".lb-x", lb).addEventListener("click", close);
+    $(".lb-p", lb).addEventListener("click", (e) => { e.stopPropagation(); show(i - 1); });
+    $(".lb-n", lb).addEventListener("click", (e) => { e.stopPropagation(); show(i + 1); });
+    lb.addEventListener("click", (e) => { if (e.target === lb || e.target.tagName === "FIGURE") close(); });
+    addEventListener("keydown", (e) => {
+      if (!isOpen) return;
+      if (e.key === "Escape") close(); else if (e.key === "ArrowLeft") show(i - 1); else if (e.key === "ArrowRight") show(i + 1);
+    });
+  }
+
   PAGES.project = () => {
     const slug = new URLSearchParams(location.search).get("p");
     const idx = Math.max(0, C.projects.findIndex((p) => p.slug === slug));
     const p = C.projects[idx], nx = C.projects[(idx + 1) % C.projects.length], nb = p.beats.length;
     document.title = `${p.title} | Shreya`;
     const host = (() => { try { return new URL(p.links[0].href).host; } catch (e) { return "github.com/shreyahhh"; } })();
+
+    const cs = C.cases[p.slug] || {};
+    const shots = cs.shots || [];
+    const numsHTML = (cs.numbers || []).map((m, i) => `<div class="num rv" style="--d:${i * 0.08}"><b ${m.t ? "" : `data-n="${m.n}" data-dec="0" data-suffix="${esc(m.suffix || "")}"`}>${m.t ? esc(m.t) : "0"}</b><span>${esc(m.label)}</span></div>`).join("");
+    const headHTML = (label, h, right) => `<div class="sec-head"><div><p class="label" style="margin-bottom:18px">${label}</p><h2 class="h2 split">${h}</h2></div>${right ? `<span class="label">${right}</span>` : ""}</div>`;
+    const walkHTML = shots.length
+      ? `<section class="walk" id="walk">${headHTML("Inside the product", "Real screens, <em>real thinking.</em>", `${pad(shots.length)} screens`)}
+          ${shots.map((s, i) => `<figure class="wrow${i % 2 ? " flip" : ""}">
+            <button class="wfig rv" data-zoom="${i}" data-cursor="Zoom" aria-label="Zoom into screen ${i + 1}"><div class="chrome"><i></i><i></i><i></i><span>${esc(host)}</span></div><img src="${s.img}" alt="${esc(s.title)}" loading="lazy" /></button>
+            <figcaption class="wcap rv"><span class="label">Screen ${pad(i + 1)} / ${pad(shots.length)}</span><h3>${esc(s.title)}</h3><p>${esc(s.text)}</p></figcaption></figure>`).join("")}
+        </section>`
+      : cs.board
+        ? `<section class="walk" id="walk">${headHTML("The journey map", "Stage by stage, <em>where they leave.</em>", `${cs.board.filter((b) => b.drop).length} drop-off points`)}
+            <div class="board">${cs.board.map((b, i) => `<div class="bcol rv${b.drop ? " has-drop" : ""}" style="--d:${i * 0.07}"><span class="label">${pad(i + 1)}</span><h3>${esc(b.stage)}</h3><p class="bnote">${esc(b.note)}</p>${b.drop ? `<p class="bdrop"><i></i>${esc(b.drop)}</p>` : ""}<p class="bfix"><span class="label">Fix</span>${esc(b.fix)}</p></div>`).join("")}</div>
+          </section>`
+        : "";
+    const decideHTML = (cs.decisions || []).length
+      ? `<section class="decide">${headHTML("Product thinking", "Decisions, <em>and trade-offs.</em>")}
+          <div class="dgrid">${cs.decisions.map((d, i) => `<div class="dcard rv" style="--d:${(i % 2) * 0.08}"><span class="dtag t-${d.tag.toLowerCase().replace(/\s+/g, "")}">${esc(d.tag)}</span><p>${esc(d.text)}</p></div>`).join("")}</div>
+        </section>`
+      : "";
+    const tryHTML = `<section class="try"><p class="label" style="margin-bottom:20px">Take a look</p>
+        ${p.links.map((l) => `<a class="try-row rv" href="${esc(l.href)}" target="_blank" rel="noopener" data-cursor="Open"><h3>${esc(l.label)}</h3><span class="label">${esc((() => { try { return new URL(l.href).host; } catch (e) { return ""; } })())}</span><i>↗</i></a>`).join("")}
+      </section>`;
 
     $("#proj").innerHTML = `
       <section class="proj-head">
@@ -466,6 +523,10 @@
         </div>
       </section>
       <div class="proj-hero rv"><div class="chrome"><i></i><i></i><i></i><span>${esc(host)}</span></div>${mediaHTML(p)}</div>
+      <section class="case-over">
+        <div class="co-text rv"><p class="label" style="margin-bottom:18px">Overview</p><p class="co-lede">${txt(cs.overview || p.tagline)}</p></div>
+        <div class="co-nums">${numsHTML}</div>
+      </section>
       <section class="film" style="--beats:${nb}" id="film">
         <div class="film-stick">
           <div>
@@ -477,6 +538,9 @@
           <div class="rail">${p.beats.map(() => "<i></i>").join("")}</div>
         </div>
       </section>
+      ${walkHTML}
+      ${decideHTML}
+      ${tryHTML}
       <a class="next" href="${projURL(nx)}" data-label="${esc(nx.title)}" data-cursor="Next">
         <p class="label" style="margin-bottom:24px">Next project · ${pad(((idx + 1) % C.projects.length) + 1)}</p>
         <h2>${esc(nx.title)} <em>→</em></h2>
@@ -485,7 +549,9 @@
     // re-run the split now that the title exists
     const t = $(".proj-title"); const s = splitText(t, { words: { wrap: "clip" } }); fixClip(s.words); utils.set(s.words, { translateY: "118%" });
     splits.set(t, s); io.observe(t);
+    $$(".h2.split", $("#proj")).forEach((h) => { const sp = splitText(h, { words: { wrap: "clip" } }); fixClip(sp.words); utils.set(sp.words, { translateY: "118%" }); splits.set(h, sp); io.observe(h); });
     observe(".rv");
+    if (shots.length) lightbox(shots);
     curtainOut();
 
     const film = $("#film"), beats = $$(".beat", film), rail = $$(".rail i", film), fc = $("#fc"), viz = $(".viz", film), img = $(".proj-hero img");
