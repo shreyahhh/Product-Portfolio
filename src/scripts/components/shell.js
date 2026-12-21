@@ -12,16 +12,6 @@ const NAV = [
   ["Contact", "contact.html"],
 ];
 
-function renderGridMarks() {
-  // plus marks where the editorial grid lines cross
-  const gridLines = $(".grid-lines");
-  [25, 50, 75].forEach((x) =>
-    [33.34, 66.67].forEach((y) =>
-      gridLines.insertAdjacentHTML("beforeend", `<i class="x" style="left:${x}%;top:${y}%"></i>`),
-    ),
-  );
-}
-
 function renderHeader() {
   const fileName = location.pathname.split("/").pop() || "index.html";
   const activeFor = page === "project" ? "work.html" : fileName;
@@ -94,7 +84,6 @@ function bindToggles() {
 }
 
 export function initShell() {
-  renderGridMarks();
   renderHeader();
   renderFooter();
   bindMenu();

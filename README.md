@@ -4,7 +4,7 @@ A multi-page, film-inspired portfolio for a Product Manager role. Built with [Vi
 
 ## Experience
 
-- **One-screen intro.** "hey, i'm shreya." types out, then the pitch, then an iris opens into the site. Runs once per session. Enter, Esc, Space or the Skip button jumps ahead.
+- **Straight into the work.** No intro screen: the hero headline reveals as soon as the page loads.
 - **Ink-curtain page transitions** between pages.
 - **Mouse-reactive hero.** A field of "user signals" clusters around the cursor; clicking creates an insight cluster.
 - **Project films.** Each project plays as four scroll beats (problem, insight, bet, outcome) with its own animated visual.
@@ -45,7 +45,7 @@ A pre-commit hook ([husky](https://typicode.github.io/husky/) + lint-staged) lin
 │   │   ├── main.js         Entry point shared by every page
 │   │   ├── lib/            Pure helpers and environment (utils, dom, env, assets)
 │   │   ├── core/           Site-wide systems (scroll, reveal, transitions, cursor)
-│   │   ├── components/     Reusable pieces (shell, lightbox, intro, hero field ...)
+│   │   ├── components/     Reusable pieces (shell, lightbox, hero field, marquee ...)
 │   │   └── pages/          One module per page, loaded on demand
 │   ├── styles/             CSS split by area, assembled by main.css
 │   └── assets/shots/       Product screenshots
@@ -66,13 +66,13 @@ All copy lives in [`src/data/`](src/data), not in the page code. Anything in `[s
 
 | Page    | File                      | What it holds                                                                                                 |
 | ------- | ------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Home    | `src/index.html`          | Intro, hero, selected work, manifesto, stats, page index                                                      |
+| Home    | `src/index.html`          | Hero, selected work, manifesto, stats, page index                                                             |
 | Work    | `src/work.html`           | The best projects as a stack of big cards with real screens, plus an index list                               |
 | Project | `src/project.html?p=slug` | A full case study: numbers, scroll-driven film, screen-by-screen walkthrough, decisions and trade-offs, links |
 | Journey | `src/journey.html`        | Experience stories as stacking cards, plus a timeline                                                         |
 | About   | `src/about.html`          | Story, principles, toolkit, what fuels me                                                                     |
 | Lab     | `src/lab.html`            | Smaller builds, filterable                                                                                    |
-| Contact | `src/contact.html`        | Email, socials, replay intro                                                                                  |
+| Contact | `src/contact.html`        | Email and socials                                                                                             |
 
 ## Deploy
 
@@ -82,5 +82,5 @@ Deploys to Vercel as is: [`vercel.json`](vercel.json) sets the build, security h
 
 - [anime.js v4](https://animejs.com/) for timelines, text splitting, SVG drawing and stagger. Pinned to 4.5.x because v5 changes the API.
 - [Vite](https://vite.dev/) with `vite-plugin-handlebars` for the shared page partials
-- Inter, Instrument Serif, JetBrains Mono and Caveat from Google Fonts
+- Bricolage Grotesque (headlines), Inter (body), Fraunces (italic accents), DM Mono (labels) and Caveat (asides), from Google Fonts
 - Vitest, ESLint, Prettier, husky, lint-staged; GitHub Actions for CI

@@ -31,7 +31,7 @@
   z-index: 2;
   font-size: var(--fs-h1);
   font-weight: 500;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.025em;
   line-height: 0.93;
   max-width: 15ch;
   pointer-events: none;
@@ -48,7 +48,7 @@
 .hero-title em {
   color: var(--accent);
   font-size: 1.04em;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 .hero-foot {
   position: relative;
@@ -101,9 +101,7 @@
 .marquee-track {
   display: flex;
   width: max-content;
-  font:
-    500 12px "JetBrains Mono",
-    monospace;
+  font: 500 12px var(--font-mono);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -132,7 +130,7 @@
 .h2 {
   font-size: var(--fs-h2);
   font-weight: 500;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.023em;
   line-height: 0.98;
 }
 .h2 em {
@@ -149,9 +147,7 @@
   display: inline-flex;
   gap: 10px;
   align-items: center;
-  font:
-    500 12px "JetBrains Mono",
-    monospace;
+  font: 500 12px var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   border-bottom: 1px solid currentColor;
@@ -224,16 +220,14 @@
 .poster b {
   font-size: 30cqw;
   font-weight: 600;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.032em;
   line-height: 1;
 }
 .poster span {
   position: absolute;
   left: 18px;
   bottom: 14px;
-  font:
-    500 10px "JetBrains Mono",
-    monospace;
+  font: 500 10px var(--font-mono);
   letter-spacing: 0.18em;
   text-transform: uppercase;
 }
@@ -261,7 +255,7 @@
 .feat-meta h3 {
   font-size: clamp(22px, 2.4vw, 34px);
   font-weight: 500;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.018em;
   line-height: 1.05;
 }
 .feat-meta .label {
@@ -291,7 +285,7 @@
 .manifesto-text {
   font-size: clamp(28px, 4.4vw, 68px);
   font-weight: 500;
-  letter-spacing: -0.05em;
+  letter-spacing: -0.023em;
   line-height: 1.07;
   max-width: 20em;
 }
@@ -325,7 +319,7 @@
   display: block;
   font-size: clamp(44px, 7vw, 104px);
   font-weight: 500;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.027em;
   line-height: 1;
 }
 .stat b em {
@@ -370,7 +364,7 @@
 .row h3 {
   font-size: clamp(34px, 6.4vw, 104px);
   font-weight: 500;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.025em;
   line-height: 1;
 }
 .row .arrow {

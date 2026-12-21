@@ -27,7 +27,7 @@
 .story-side .org {
   font-size: 20px;
   font-weight: 600;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
   margin: 14px 0 4px;
 }
 .story-side .role {
@@ -36,16 +36,14 @@
 }
 .story-side .note {
   margin-top: 32px;
-  font:
-    600 28px/1.15 "Caveat",
-    cursive;
+  font: 600 28px/1.15 var(--font-hand);
   border-left: 2px solid var(--accent);
   padding-left: 14px;
 }
 .story h3 {
   font-size: clamp(26px, 3.2vw, 46px);
   font-weight: 500;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   line-height: 1.05;
   margin-bottom: 28px;
 }
@@ -81,16 +79,14 @@
   background: var(--paper-2);
 }
 .tl-row b {
-  font:
-    500 12px "JetBrains Mono",
-    monospace;
+  font: 500 12px var(--font-mono);
   letter-spacing: 0.14em;
   color: var(--accent);
 }
 .tl-row h4 {
   font-size: 22px;
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 .tl-row p {
   color: var(--mute);

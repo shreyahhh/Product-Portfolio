@@ -24,7 +24,7 @@ Dependencies point downwards only: a layer never imports from one above it.
 | Layer      | Folder                    | Rule                                                                                        |
 | ---------- | ------------------------- | ------------------------------------------------------------------------------------------- |
 | Pages      | `src/scripts/pages/`      | One module per page, exports `init()`. Composes components, reads data.                     |
-| Components | `src/scripts/components/` | Reusable UI pieces (shell, lightbox, intro, hero field, marquee ...).                       |
+| Components | `src/scripts/components/` | Reusable UI pieces (shell, lightbox, hero field, marquee ...).                              |
 | Core       | `src/scripts/core/`       | Site-wide systems with shared state (scroll, reveal, transitions, cursor).                  |
 | Lib        | `src/scripts/lib/`        | `utils.js` and `dom.js` are pure. `env.js` reads the document. `assets.js` resolves images. |
 | Data       | `src/data/`               | Plain objects and arrays. No imports from `scripts/`.                                       |
@@ -52,13 +52,15 @@ The tests fail until all of these agree.
 
 `src/styles/main.css` imports the other files in order. **Order matters**: later files override earlier ones, and `responsive.css` deliberately sits before `case-study.css`.
 
-| File                                                   | Holds                                                       |
-| ------------------------------------------------------ | ----------------------------------------------------------- |
-| `tokens.css`                                           | Design tokens (colour, type scale, spacing), light and dark |
-| `base.css`                                             | Reset, element defaults, `.label`, `.rv` and friends        |
-| `shell.css`                                            | Grid lines, film grain, curtain, header, cursor, footer     |
-| `intro.css`, `home.css`, `work.css`, `project.css` ... | One file per page                                           |
-| `responsive.css`, `case-study.css`                     | Breakpoints, then the case-study sections                   |
+| File                                      | Holds                                                       |
+| ----------------------------------------- | ----------------------------------------------------------- |
+| `tokens.css`                              | Design tokens (colour, type scale, spacing), light and dark |
+| `base.css`                                | Reset, element defaults, `.label`, `.rv` and friends        |
+| `shell.css`                               | Curtain, floating header, cursor, footer                    |
+| `home.css`, `work.css`, `project.css` ... | One file per page                                           |
+| `responsive.css`, `case-study.css`        | Breakpoints, then the case-study sections                   |
+
+The look is controlled from `tokens.css`: colours (`--paper`, `--ink`, `--accent`, `--curtain`), fonts (`--font-display`, `--font-body`, `--font-accent`, `--font-mono`) and corner radius (`--radius`). To retune the brand, change those variables (and the Google Fonts link in `src/partials/head.html`); no other stylesheet hard-codes a font name or the accent colour.
 
 Theme is a `data-theme` attribute on `<html>`; "motion off" is a `nomo` class. Both are set by an inline script in the head before first paint, so there is no flash.
 

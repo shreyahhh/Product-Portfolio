@@ -35,10 +35,4 @@ export function init() {
   $("#links").innerHTML = links
     .map((l) => `<a href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)
     .join("");
-
-  $("#replay").addEventListener("click", () => {
-    sessionStorage.removeItem("intro");
-    sessionStorage.removeItem("tn");
-    location.href = "index.html";
-  });
 }

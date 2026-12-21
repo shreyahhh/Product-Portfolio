@@ -19,7 +19,7 @@ export default defineConfig({
   plugins: [
     handlebars({
       partialDirectory: resolve(root, "partials"),
-      // per-page values for the shared <head>: title, description, intro
+      // per-page values for the shared <head>: title and description
       context: (pagePath) => pages.find((p) => `/${p.file}` === pagePath) ?? {},
     }),
   ],

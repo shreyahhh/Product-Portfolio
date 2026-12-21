@@ -26,8 +26,4 @@ describe("pages", () => {
     pages.forEach((p) => expect(scriptPages[p.page], p.page).toBeTypeOf("function"));
     expect(Object.keys(scriptPages).sort()).toEqual(pages.map((p) => p.page).sort());
   });
-
-  it("only the home page plays the intro", () => {
-    expect(pages.filter((p) => p.intro).map((p) => p.page)).toEqual(["home"]);
-  });
 });

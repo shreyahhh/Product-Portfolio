@@ -1,79 +1,11 @@
-/* Shared shell: grid lines, film grain, page curtain, header, cursor, footer. */
-/* ---------- editorial grid lines ---------- */
-.grid-lines {
-  position: fixed;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px) 0 0 / 100% 33.34vh,
-    linear-gradient(to right, var(--line) 1px, transparent 1px) 0 0 / 25vw 100%;
-}
-.grid-lines i.x {
-  position: absolute;
-  width: 15px;
-  height: 15px;
-  margin: -7px 0 0 -7px;
-}
-.grid-lines i.x::before,
-.grid-lines i.x::after {
-  content: "";
-  position: absolute;
-  background: var(--mute);
-  opacity: 0.7;
-}
-.grid-lines i.x::before {
-  left: 7px;
-  top: 0;
-  width: 1px;
-  height: 15px;
-}
-.grid-lines i.x::after {
-  top: 7px;
-  left: 0;
-  height: 1px;
-  width: 15px;
-}
-
-/* ---------- film grain ---------- */
-body::after {
-  content: "";
-  position: fixed;
-  inset: -50%;
-  z-index: 90;
-  pointer-events: none;
-  opacity: 0.045;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 0.8s steps(4) infinite;
-}
-@keyframes grain {
-  0% {
-    transform: translate(0, 0);
-  }
-  25% {
-    transform: translate(-3%, 2%);
-  }
-  50% {
-    transform: translate(2%, -3%);
-  }
-  75% {
-    transform: translate(-2%, -1%);
-  }
-  100% {
-    transform: translate(0, 0);
-  }
-}
-html.nomo body::after {
-  animation: none;
-}
-
+/* Shared shell: page curtain, header, cursor, footer. */
 /* ---------- page curtain (transition between pages) ---------- */
 .curtain {
   position: fixed;
   inset: 0;
   z-index: 120;
-  background: var(--ink);
-  color: var(--paper);
+  background: var(--curtain);
+  color: #fff;
   display: grid;
   place-items: center;
   transform: translateY(101%);
@@ -85,17 +17,17 @@ html.tn .curtain {
 .curtain-label {
   font-size: clamp(40px, 9vw, 150px);
   font-weight: 500;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.02em;
   line-height: 1;
 }
 .curtain-label em {
-  color: var(--accent);
+  color: #cdd5ff;
 }
 .curtain-count {
   position: absolute;
   left: var(--pad);
   bottom: 28px;
-  font-family: "JetBrains Mono", monospace;
+  font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -105,31 +37,42 @@ html.tn .curtain {
 /* ---------- header ---------- */
 .bar {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  top: 14px;
+  left: var(--pad);
+  right: var(--pad);
+  max-width: 1180px;
+  margin: 0 auto;
   z-index: 80;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 22px var(--pad);
-  color: #fff;
-  mix-blend-mode: difference;
-  pointer-events: none;
+  padding: 10px 16px 10px 24px;
+  border-radius: 99px;
+  color: var(--ink);
+  isolation: isolate;
 }
-.bar > * {
-  pointer-events: auto;
+/* the frosted pill sits on a pseudo-element: backdrop-filter on .bar itself
+   would trap the fixed mobile menu inside the pill */
+.bar::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--paper-2) 78%, transparent);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4);
+  backdrop-filter: blur(14px) saturate(1.4);
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px color-mix(in srgb, var(--ink) 7%, transparent);
 }
 .logo {
   font-size: 20px;
   font-weight: 600;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.018em;
   line-height: 1;
 }
 .logo sup {
-  font:
-    500 9px "JetBrains Mono",
-    monospace;
+  font: 500 9px var(--font-mono);
   letter-spacing: 0.1em;
   margin-left: 5px;
   vertical-align: super;
@@ -138,9 +81,7 @@ html.tn .curtain {
 .nav {
   display: flex;
   gap: clamp(14px, 2.4vw, 34px);
-  font:
-    500 12px "JetBrains Mono",
-    monospace;
+  font: 500 12px var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -178,9 +119,7 @@ html.tn .curtain {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  font:
-    500 11px "JetBrains Mono",
-    monospace;
+  font: 500 11px var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -207,9 +146,7 @@ html.tn .curtain {
 }
 .menu-btn {
   display: none;
-  font:
-    500 12px "JetBrains Mono",
-    monospace;
+  font: 500 12px var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
@@ -237,9 +174,7 @@ html.tn .curtain {
     opacity 0.3s;
 }
 #cursor span {
-  font:
-    500 10px "JetBrains Mono",
-    monospace;
+  font: 500 10px var(--font-mono);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: #000;
@@ -250,9 +185,10 @@ body.has-pointer #cursor {
   opacity: 1;
 }
 #cursor.big {
-  width: 78px;
-  height: 78px;
-  margin: -39px 0 0 -39px;
+  width: 96px;
+  height: 40px;
+  margin: -20px 0 0 -48px;
+  border-radius: 99px;
 }
 #cursor.big span {
   opacity: 1;
@@ -277,9 +213,7 @@ body.has-pointer #cursor {
   gap: 16px;
   padding: 28px var(--pad) 32px;
   border-top: 1px solid var(--line);
-  font:
-    500 11px "JetBrains Mono",
-    monospace;
+  font: 500 11px var(--font-mono);
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--mute);

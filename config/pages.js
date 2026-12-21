@@ -4,13 +4,11 @@
  *
  * - file:   path under src/
  * - page:   value of <body data-page>, which picks the script in src/scripts/pages/
- * - intro:  true when the page plays the one-time intro (home only)
  */
 export const pages = [
   {
     file: "index.html",
     page: "home",
-    intro: true,
     title: "Shreya | Product Manager",
     description: "Shreya's product management portfolio. AI products, 0 to 1, growth.",
   },

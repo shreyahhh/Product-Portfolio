@@ -26,8 +26,9 @@ export function initField(cv) {
   let dots = [];
   let visible = true;
   let last = 0;
-  let ink = "#121212";
-  let accent = "#ff4b2b";
+  let ink = "#14182b";
+  let accent = "#2f4bff";
+  let mono = "monospace";
   let frameN = 0;
   const clusters = [];
 
@@ -35,6 +36,7 @@ export function initField(cv) {
     const cs = getComputedStyle(html);
     ink = cs.getPropertyValue("--ink").trim() || ink;
     accent = cs.getPropertyValue("--accent").trim() || accent;
+    mono = cs.getPropertyValue("--font-mono").trim() || mono;
   };
 
   function resize() {
@@ -151,7 +153,7 @@ export function initField(cv) {
       ctx.stroke();
       ctx.globalAlpha = 1;
       ctx.fillStyle = accent;
-      ctx.font = '500 10px "JetBrains Mono", monospace';
+      ctx.font = `500 10px ${mono}`;
       ctx.fillText(c.label.toUpperCase(), c.x + 12, c.y - 12);
       ctx.beginPath();
       ctx.arc(c.x, c.y, 3, 0, TAU);

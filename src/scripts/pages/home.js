@@ -1,7 +1,7 @@
 import { animate, stagger, utils } from "animejs";
 import { $ } from "../lib/dom.js";
 import { esc } from "../lib/utils.js";
-import { arrivedByCurtain, html, nomo } from "../lib/env.js";
+import { arrivedByCurtain, nomo } from "../lib/env.js";
 import { curtainOut } from "../core/transitions.js";
 import { observe } from "../core/reveal.js";
 import {
@@ -17,7 +17,6 @@ import { statsHTML } from "../components/stats.js";
 import { marquee } from "../components/marquee.js";
 import { manifesto } from "../components/manifesto.js";
 import { initField } from "../components/hero-field.js";
-import { playIntro } from "../components/intro.js";
 
 const featured = featuredSlugs.map((slug) => projects.find((p) => p.slug === slug));
 
@@ -80,10 +79,6 @@ export function init() {
     animate("#field", { opacity: [0, 1], duration: 1800, delay: 300, ease: "outQuad" });
   };
 
-  if (html.classList.contains("intro")) {
-    playIntro(heroIn);
-  } else {
-    curtainOut();
-    setTimeout(heroIn, nomo() ? 0 : arrivedByCurtain ? 1000 : 100);
-  }
+  curtainOut();
+  setTimeout(heroIn, nomo() ? 0 : arrivedByCurtain ? 1000 : 100);
 }

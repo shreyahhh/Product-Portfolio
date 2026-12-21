@@ -38,7 +38,7 @@ const energy = () => `
   <svg viewBox="0 0 400 210" aria-hidden="true">
     <line class="grid" x1="20" y1="170" x2="385" y2="170"/>
     <text x="30" y="190">6AM</text><text x="165" y="190">NOON</text><text x="262" y="190">6PM</text><text x="345" y="190">10PM</text>
-    <g data-b="0"><rect x="250" y="40" width="95" height="130" fill="rgba(255,75,43,.12)"/>
+    <g data-b="0"><rect x="250" y="40" width="95" height="130" fill="var(--accent)" fill-opacity=".12"/>
       <path class="draw s-ink" d="M20 130 H110 V112 H250 V60 H345 V112 H385" stroke-width="2"/>
       <text class="t-acc" x="256" y="92">PEAK +40%</text></g>
     <g data-b="1"><path d="M40 170 C90 170 115 72 175 72 C235 72 260 170 310 170 Z" fill="rgba(201,130,0,.16)"/>
@@ -54,7 +54,7 @@ const zoning = () => `
     <g data-b="0"><path class="draw s-ink" d="M40 160 L120 40 L250 70 L270 170 Z" stroke-width="1.5"/>
       <path class="draw s-acc" d="M270 170 L40 160" stroke-width="4"/>
       <text class="t-acc" x="140" y="190">ROAD EDGE</text><text x="150" y="108">PLOT</text></g>
-    <g data-b="1"><path d="M72 148 L128 66 L232 90 L246 152 Z" fill="rgba(255,75,43,.12)" class="s-acc" stroke-width="1.5" stroke-dasharray="4 4"/>
+    <g data-b="1"><path d="M72 148 L128 66 L232 90 L246 152 Z" fill="var(--accent)" fill-opacity=".12" class="s-acc" stroke-width="1.5" stroke-dasharray="4 4"/>
       <text class="t-acc" x="96" y="124">BUILDABLE ENVELOPE</text>
       <text x="292" y="30">RULES, EACH CITED</text><text x="292" y="48">FAR</text><text x="292" y="64">SETBACKS</text><text x="292" y="80">ROAD HEIGHT</text></g>
     <g data-b="2"><g class="f-acc" fill-opacity=".5" stroke="var(--accent)" stroke-width="1">

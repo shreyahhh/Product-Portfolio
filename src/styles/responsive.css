@@ -19,7 +19,7 @@
     font-size: 28px;
     letter-spacing: 0;
     text-transform: none;
-    font-family: "Inter", sans-serif;
+    font-family: var(--font-body);
     font-weight: 500;
     mix-blend-mode: normal;
   }
@@ -149,17 +149,17 @@
 html.nomo * {
   scroll-behavior: auto !important;
 }
-html.intro body {
-  overflow: hidden;
-}
 body.menu-open .bar {
-  mix-blend-mode: normal;
   color: var(--paper);
 }
+body.menu-open .bar::before {
+  opacity: 0;
+}
+/* stay above the full-screen mobile menu (z-index 79) so it can be closed */
 .bar .logo,
 .bar .tools {
   position: relative;
-  z-index: 3;
+  z-index: 80;
 }
 .nav {
   position: relative;

@@ -11,7 +11,7 @@ html {
 body {
   background: var(--paper);
   color: var(--ink);
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: var(--font-body);
   font-size: var(--fs-body);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
@@ -42,7 +42,7 @@ img {
 }
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--paper);
 }
 ::-webkit-scrollbar {
   width: 8px;
@@ -55,9 +55,22 @@ img {
   border-radius: 8px;
 }
 
+/* headlines and big numerals use the display face */
+h1,
+h2,
+h3,
+h4,
+.logo,
+.curtain-label,
+.stat b,
+.num b,
+.film-count b {
+  font-family: var(--font-display);
+}
+
 .mono,
 .label {
-  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-family: var(--font-mono);
 }
 .label {
   font-size: var(--fs-label);
@@ -71,13 +84,13 @@ img {
 }
 em,
 .serif {
-  font-family: "Instrument Serif", Georgia, serif;
+  font-family: var(--font-accent);
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
 }
 .script {
-  font-family: "Caveat", cursive;
+  font-family: var(--font-hand);
   font-weight: 600;
 }
 .todo {

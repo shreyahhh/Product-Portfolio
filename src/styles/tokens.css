@@ -1,21 +1,29 @@
 /* =====================================================================
    SHREYA, PRODUCT PORTFOLIO
-   Design system: ink on paper, one vermilion accent, editorial type.
-   Type: Inter (display + body), Instrument Serif (italic flourishes),
-   JetBrains Mono (labels), Caveat (handwritten asides).
+   Design system: ink on cream paper, one cobalt accent, soft rounded cards.
+   Type: Bricolage Grotesque (headlines), Inter (body), Fraunces italic
+   (flourishes), DM Mono (labels), Caveat (handwritten asides).
    Spacing follows an 8px grid. Light by default, dark via the toggle.
    ===================================================================== */
 :root {
-  --paper: #ecebe6;
-  --paper-2: #f5f4ef;
-  --ink: #121212;
-  --mute: #6d6b66;
-  --dim: #a09e98;
-  --line: rgba(18, 18, 18, 0.13);
-  --accent: #ff4b2b;
+  --paper: #f3efe6;
+  --paper-2: #faf7f0;
+  --ink: #14182b;
+  --mute: #5f6070;
+  --dim: #a3a1a8;
+  --line: rgba(20, 24, 43, 0.13);
+  --accent: #2f4bff;
   --green: #12805c;
-  --amber: #c98200;
-  --card: #f5f4ef;
+  --amber: #b87500;
+  --card: #faf7f0;
+  /* the page-transition curtain keeps its colour in both themes */
+  --curtain: #2f4bff;
+
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
+  --font-accent: "Fraunces", Georgia, serif;
+  --font-mono: "DM Mono", ui-monospace, monospace;
+  --font-hand: "Caveat", cursive;
 
   --fs-label: 11px;
   --fs-body: 15px;
@@ -23,18 +31,19 @@
   --fs-h1: clamp(46px, 8.6vw, 148px);
 
   --pad: clamp(20px, 3vw, 44px);
-  --radius: 14px;
+  --radius: 20px;
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
   --expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 html[data-theme="dark"] {
-  --paper: #0d0d0d;
-  --paper-2: #161616;
-  --ink: #ededed;
-  --mute: #9a9892;
-  --dim: #5d5b56;
-  --line: rgba(237, 237, 237, 0.13);
-  --card: #151515;
+  --paper: #0b0e1a;
+  --paper-2: #131729;
+  --ink: #ecedf6;
+  --mute: #9b9eb4;
+  --dim: #565a73;
+  --line: rgba(236, 237, 246, 0.13);
+  --accent: #8fa2ff;
+  --card: #121627;
   --green: #34d399;
   --amber: #f5b84a;
 }
