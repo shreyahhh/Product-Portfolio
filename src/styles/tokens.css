@@ -1,0 +1,40 @@
+/* =====================================================================
+   SHREYA, PRODUCT PORTFOLIO
+   Design system: ink on paper, one vermilion accent, editorial type.
+   Type: Inter (display + body), Instrument Serif (italic flourishes),
+   JetBrains Mono (labels), Caveat (handwritten asides).
+   Spacing follows an 8px grid. Light by default, dark via the toggle.
+   ===================================================================== */
+:root {
+  --paper: #ecebe6;
+  --paper-2: #f5f4ef;
+  --ink: #121212;
+  --mute: #6d6b66;
+  --dim: #a09e98;
+  --line: rgba(18, 18, 18, 0.13);
+  --accent: #ff4b2b;
+  --green: #12805c;
+  --amber: #c98200;
+  --card: #f5f4ef;
+
+  --fs-label: 11px;
+  --fs-body: 15px;
+  --fs-h2: clamp(34px, 5.4vw, 84px);
+  --fs-h1: clamp(46px, 8.6vw, 148px);
+
+  --pad: clamp(20px, 3vw, 44px);
+  --radius: 14px;
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --expo: cubic-bezier(0.16, 1, 0.3, 1);
+}
+html[data-theme="dark"] {
+  --paper: #0d0d0d;
+  --paper-2: #161616;
+  --ink: #ededed;
+  --mute: #9a9892;
+  --dim: #5d5b56;
+  --line: rgba(237, 237, 237, 0.13);
+  --card: #151515;
+  --green: #34d399;
+  --amber: #f5b84a;
+}

@@ -1,0 +1,91 @@
+/* =====================================================================
+   LAB
+   ===================================================================== */
+.filters {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0 var(--pad);
+  margin: 40px 0;
+}
+.filters button {
+  padding: 8px 18px;
+  border: 1px solid var(--ink);
+  border-radius: 99px;
+  font:
+    500 11px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  transition: 0.3s;
+}
+.filters button:hover,
+.filters button.on {
+  background: var(--ink);
+  color: var(--paper);
+}
+.lab {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  padding: 0 var(--pad);
+  perspective: 1200px;
+}
+.lab-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 250px;
+  padding: 26px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+.lab-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    260px circle at var(--px, 50%) var(--py, 50%),
+    rgba(255, 75, 43, 0.16),
+    transparent 70%
+  );
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.lab-card:hover::before {
+  opacity: 1;
+}
+.lab-card > * {
+  position: relative;
+}
+.lab-card h3 {
+  font-size: 26px;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  margin: 14px 0 8px;
+}
+.lab-card p {
+  color: var(--mute);
+  font-size: 14px;
+}
+.lab-card .go {
+  align-self: flex-end;
+  font-size: 22px;
+  transition:
+    transform 0.4s var(--expo),
+    color 0.3s;
+}
+.lab-card:hover .go {
+  transform: translate(4px, -4px);
+  color: var(--accent);
+}

@@ -1,0 +1,97 @@
+/* =====================================================================
+   JOURNEY
+   ===================================================================== */
+.stack {
+  position: relative;
+  z-index: 2;
+  padding: 0 var(--pad);
+}
+.story {
+  position: sticky;
+  top: calc(84px + var(--i) * 28px);
+  margin-bottom: 56px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(24px, 3.6vw, 52px);
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.12);
+  display: grid;
+  grid-template-columns: 0.8fr 2fr;
+  gap: 4vw;
+  min-height: 52vh;
+}
+.story-side .label {
+  display: block;
+  line-height: 1.6;
+}
+.story-side .org {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  margin: 14px 0 4px;
+}
+.story-side .role {
+  color: var(--mute);
+  font-size: 14px;
+}
+.story-side .note {
+  margin-top: 32px;
+  font:
+    600 28px/1.15 "Caveat",
+    cursive;
+  border-left: 2px solid var(--accent);
+  padding-left: 14px;
+}
+.story h3 {
+  font-size: clamp(26px, 3.2vw, 46px);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
+  margin-bottom: 28px;
+}
+.story-cols {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+.story-cols h4 {
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-weight: 500;
+}
+.story-cols p {
+  font-size: 14px;
+  color: var(--mute);
+}
+.tl {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--line);
+}
+.tl-row {
+  display: grid;
+  grid-template-columns: 120px 1fr 1.6fr;
+  gap: 20px;
+  padding: 22px var(--pad);
+  border-bottom: 1px solid var(--line);
+  align-items: baseline;
+  transition: background 0.35s;
+}
+.tl-row:hover {
+  background: var(--paper-2);
+}
+.tl-row b {
+  font:
+    500 12px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+.tl-row h4 {
+  font-size: 22px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.tl-row p {
+  color: var(--mute);
+}

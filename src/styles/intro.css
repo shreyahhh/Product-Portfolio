@@ -1,0 +1,110 @@
+/* =====================================================================
+   INTRO (home only, first visit per session)
+   ===================================================================== */
+#intro {
+  position: fixed;
+  inset: 0;
+  z-index: 130;
+  background: #080808;
+  color: #f1f0ec;
+  display: none;
+  place-items: center;
+}
+html.intro #intro {
+  display: grid;
+}
+#intro.iris {
+  -webkit-mask-image: radial-gradient(
+    circle at 50% 50%,
+    transparent var(--r, 0px),
+    #000 calc(var(--r, 0px) + 80px)
+  );
+  mask-image: radial-gradient(
+    circle at 50% 50%,
+    transparent var(--r, 0px),
+    #000 calc(var(--r, 0px) + 80px)
+  );
+}
+#intro.gone {
+  display: none !important;
+}
+.i-stage {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  padding: 0 7vw;
+  display: grid;
+  place-items: center;
+  text-align: center;
+}
+.i-stage > * {
+  grid-area: 1 / 1;
+  opacity: 0;
+}
+.i-stage > .i-meta,
+.i-stage > .i-bar {
+  grid-area: auto;
+}
+.i-hey {
+  font-size: clamp(40px, 9vw, 130px);
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+.i-hey .c,
+.i-pitch .w {
+  display: inline-block;
+  white-space: pre;
+}
+.i-pitch {
+  max-width: 15em;
+  font-size: clamp(26px, 4.6vw, 66px);
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+.i-pitch .dim {
+  color: #8f8d87;
+}
+.i-pitch em {
+  color: var(--accent);
+  font-size: 1.18em;
+}
+.i-meta {
+  position: absolute;
+  left: var(--pad);
+  right: var(--pad);
+  bottom: 26px;
+  display: flex;
+  justify-content: space-between;
+  font:
+    500 11px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #8f8d87;
+  opacity: 1 !important;
+}
+.i-meta button {
+  color: #cfcdc7;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 8px 14px;
+  border-radius: 99px;
+  letter-spacing: 0.14em;
+  transition: 0.25s;
+}
+.i-meta button:hover {
+  background: #fff;
+  color: #000;
+}
+.i-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  opacity: 1 !important;
+}

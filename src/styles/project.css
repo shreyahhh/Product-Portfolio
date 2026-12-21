@@ -1,0 +1,563 @@
+/* =====================================================================
+   PROJECT PAGE
+   ===================================================================== */
+.proj-head {
+  position: relative;
+  z-index: 2;
+  padding: 150px var(--pad) 0;
+}
+.proj-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 36px;
+}
+.proj-title {
+  font-size: var(--fs-h1);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+  max-width: 13ch;
+}
+.proj-title .ln {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.proj-title em {
+  color: var(--accent);
+}
+.proj-info {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  gap: 28px;
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.proj-info p.tag {
+  font-size: 18px;
+  letter-spacing: -0.02em;
+  max-width: 30ch;
+}
+.proj-info dl div {
+  margin-bottom: 14px;
+}
+.proj-info dt {
+  font:
+    500 10px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.proj-info dd {
+  font-size: 14px;
+}
+.pj-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+.pj-links a {
+  font-size: 13px;
+  padding: 8px 16px;
+  border: 1px solid var(--ink);
+  border-radius: 99px;
+  transition: 0.3s;
+}
+.pj-links a:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.proj-hero {
+  position: relative;
+  z-index: 2;
+  margin: 64px var(--pad) 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+.proj-hero .shot {
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-radius: 0;
+}
+.chrome {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font:
+    500 10px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.1em;
+  color: var(--mute);
+}
+.chrome i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--dim);
+  opacity: 0.6;
+}
+.chrome span {
+  margin-left: 12px;
+}
+
+/* the film: scroll-driven story */
+.film {
+  position: relative;
+  z-index: 2;
+  height: calc(100vh + var(--beats) * 75vh);
+  margin-top: 12vh;
+}
+.film-stick {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1.1fr;
+  gap: 5vw;
+  align-items: center;
+  padding: 70px calc(var(--pad) + 34px) 0 var(--pad);
+}
+.film-count {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+.film-count b {
+  font-size: clamp(70px, 10vw, 150px);
+  font-weight: 500;
+  letter-spacing: -0.07em;
+  line-height: 0.85;
+  color: var(--accent);
+}
+.film-count span {
+  font:
+    500 12px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.16em;
+  color: var(--mute);
+}
+.beats {
+  position: relative;
+  height: 44vh;
+}
+.beat {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(26px);
+  filter: blur(8px);
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease),
+    filter 0.6s var(--ease);
+  pointer-events: none;
+}
+.beat.on {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  pointer-events: auto;
+}
+.beat.past {
+  transform: translateY(-26px);
+}
+.beat .label {
+  margin-bottom: 14px;
+  color: var(--accent);
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.beat .label::after {
+  content: "";
+  flex: 0 0 56px;
+  height: 1px;
+  background: currentColor;
+  opacity: 0.5;
+}
+.beat p.label {
+  font-size: 11px;
+  line-height: 1.4;
+}
+.beat p:not(.label) {
+  font-size: clamp(18px, 2vw, 28px);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.3;
+}
+.metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+}
+.chip {
+  padding: 7px 14px;
+  border: 1px solid var(--ink);
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.rail {
+  position: absolute;
+  right: var(--pad);
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  gap: 10px;
+}
+.rail i {
+  width: 3px;
+  height: 30px;
+  background: var(--line);
+  border-radius: 2px;
+  transition: 0.4s;
+}
+.rail i.on {
+  background: var(--accent);
+  height: 52px;
+}
+
+.viz {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 40px 24px 24px;
+  min-height: 48vh;
+  display: grid;
+  align-content: center;
+  gap: 16px;
+  overflow: hidden;
+}
+.viz::before {
+  content: attr(data-cap);
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font:
+    500 9.5px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.viz [data-b] {
+  opacity: 0;
+}
+.viz svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+.viz svg text {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  fill: var(--mute);
+}
+.viz .grid {
+  stroke: var(--line);
+  stroke-width: 1;
+}
+.s-ink {
+  stroke: var(--ink);
+  fill: none;
+}
+.s-acc {
+  stroke: var(--accent);
+  fill: none;
+}
+.s-amb {
+  stroke: var(--amber);
+  fill: none;
+}
+.f-acc {
+  fill: var(--accent);
+}
+.t-acc {
+  fill: var(--accent) !important;
+}
+.t-amb {
+  fill: var(--amber) !important;
+}
+
+.bubble {
+  justify-self: start;
+  padding: 10px 16px;
+  border-radius: 16px 16px 16px 4px;
+  background: rgba(255, 75, 43, 0.1);
+  border: 1px solid rgba(255, 75, 43, 0.4);
+  font-size: 14px;
+}
+.fric {
+  display: grid;
+  gap: 10px;
+}
+.fric-row {
+  display: grid;
+  grid-template-columns: 62px 1fr 132px;
+  gap: 12px;
+  align-items: center;
+  font-size: 12px;
+}
+.fric-row em {
+  font:
+    400 10px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  font-style: normal;
+  color: var(--mute);
+}
+.fric-bar {
+  height: 8px;
+  background: var(--line);
+  border-radius: 9px;
+  overflow: hidden;
+}
+.fric-bar i {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: 9px;
+  background: var(--accent);
+}
+.ev {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ev span {
+  font:
+    500 10.5px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.1em;
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid;
+}
+.ev .t {
+  color: var(--green);
+}
+.ev .d {
+  color: var(--ink);
+}
+.ev .r {
+  color: var(--amber);
+}
+.ev .u {
+  color: var(--accent);
+}
+.live-badge {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font:
+    500 11px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.14em;
+  color: var(--green);
+}
+.live-badge i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: ping 1.6s infinite;
+}
+@keyframes ping {
+  0% {
+    box-shadow: 0 0 0 0 rgba(18, 128, 92, 0.6);
+  }
+  100% {
+    box-shadow: 0 0 0 12px rgba(18, 128, 92, 0);
+  }
+}
+
+.j-track {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+}
+.j-track::before {
+  content: "";
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  top: 13px;
+  height: 1px;
+  background: var(--line);
+}
+.j-node {
+  position: relative;
+  width: 14%;
+  text-align: center;
+  font-size: 10px;
+  color: var(--mute);
+}
+.j-node b {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  margin: 0 auto 8px;
+  border-radius: 50%;
+  background: var(--card);
+  border: 1px solid var(--ink);
+  font:
+    500 10px "JetBrains Mono",
+    monospace;
+  color: var(--ink);
+}
+.j-node.drop b {
+  border-color: var(--accent);
+  color: var(--accent);
+  animation: pulse 1.8s infinite;
+}
+.j-node.drop {
+  color: var(--accent);
+}
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 75, 43, 0.5);
+  }
+  100% {
+    box-shadow: 0 0 0 11px rgba(255, 75, 43, 0);
+  }
+}
+.j-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.j-chips span {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+}
+.j-chips.fear span {
+  border-color: rgba(255, 75, 43, 0.5);
+  color: var(--accent);
+}
+.j-chips.fix span {
+  border-color: var(--ink);
+}
+.j-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+.j-kpis div {
+  padding: 12px;
+  border-radius: 12px;
+  border: 1px dashed var(--dim);
+  font-size: 11px;
+  color: var(--mute);
+}
+.j-kpis b {
+  display: block;
+  font-size: 22px;
+  color: var(--ink);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+.badge {
+  position: absolute;
+  right: 22px;
+  bottom: 18px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  background: rgba(18, 128, 92, 0.12);
+  border: 1px solid var(--green);
+  color: var(--green);
+  font:
+    500 12px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.06em;
+}
+.checks {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.checks span {
+  font:
+    500 10.5px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.08em;
+  padding: 5px 11px;
+  border-radius: 6px;
+  color: var(--green);
+  border: 1px solid var(--green);
+}
+.skel {
+  display: grid;
+  gap: 8px;
+}
+.skel i {
+  display: block;
+  height: 7px;
+  border-radius: 6px;
+  background: var(--line);
+}
+.skel i:nth-child(2) {
+  width: 82%;
+}
+.skel i:nth-child(3) {
+  width: 58%;
+}
+.skel-cap {
+  font:
+    600 22px "Caveat",
+    cursive;
+  color: var(--mute);
+}
+.tagrow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.tagrow span {
+  font-size: 12px;
+  padding: 5px 12px;
+  border-radius: 99px;
+  border: 1px solid var(--line);
+}
+.tagrow .x {
+  border-style: dashed;
+  color: var(--mute);
+}
+
+.next {
+  position: relative;
+  z-index: 2;
+  display: block;
+  padding: 14vh var(--pad) 12vh;
+  border-top: 1px solid var(--line);
+  overflow: hidden;
+}
+.next h2 {
+  font-size: clamp(48px, 11vw, 190px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.92;
+  transition: transform 0.7s var(--expo);
+}
+.next:hover h2 {
+  transform: translateX(2vw);
+}
+.next h2 em {
+  color: var(--accent);
+}

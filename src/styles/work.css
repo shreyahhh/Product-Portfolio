@@ -1,0 +1,262 @@
+/* =====================================================================
+   WORK
+   ===================================================================== */
+.page-head {
+  position: relative;
+  z-index: 2;
+  padding: 160px var(--pad) 40px;
+}
+.page-head h1 {
+  font-size: var(--fs-h1);
+  font-weight: 500;
+  letter-spacing: -0.06em;
+  line-height: 0.92;
+}
+.page-head h1 em {
+  color: var(--accent);
+}
+.page-head h1 .ln {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.page-head .lede {
+  max-width: 46ch;
+  color: var(--mute);
+  margin-top: 28px;
+  font-size: 16px;
+}
+.page-head .row2 {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+/* the showcase: big project cards that stack over each other */
+.shows {
+  position: relative;
+  z-index: 2;
+  padding: 4vh var(--pad) 0;
+}
+.show {
+  position: sticky;
+  top: calc(86px + var(--i) * 20px);
+  margin-bottom: 7vh;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: calc(var(--radius) + 6px);
+  box-shadow: 0 -28px 70px -10px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+  transition: border-color 0.4s var(--ease);
+}
+.show:hover {
+  border-color: var(--ink);
+}
+.show::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(60% 80% at 100% 0%, hsl(var(--h) 90% 60% / 0.16), transparent 70%);
+  pointer-events: none;
+}
+.show-in {
+  position: relative;
+  display: grid;
+  grid-template-columns: 0.85fr 1.35fr;
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+  min-height: min(72vh, 680px);
+  padding: clamp(24px, 3.4vw, 56px);
+}
+.show-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+}
+.show-copy h2 {
+  font-size: clamp(40px, 6vw, 104px);
+  font-weight: 500;
+  letter-spacing: -0.065em;
+  line-height: 0.9;
+}
+.show-copy .tag {
+  color: var(--mute);
+  max-width: 36ch;
+  font-size: 16px;
+}
+.show-copy .metrics {
+  margin-top: 2px;
+}
+.show-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+  padding: 12px 22px;
+  border: 1px solid var(--ink);
+  border-radius: 99px;
+  font-size: 14px;
+  font-weight: 500;
+  transition:
+    background 0.35s var(--ease),
+    color 0.35s var(--ease);
+}
+.show-cta i {
+  font-style: normal;
+  transition: transform 0.4s var(--expo);
+}
+.show:hover .show-cta {
+  background: var(--ink);
+  color: var(--paper);
+}
+.show:hover .show-cta i {
+  transform: translate(3px, -3px);
+}
+.show-media {
+  position: relative;
+  padding-bottom: 13%;
+}
+.sm-main {
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 70px -26px rgba(0, 0, 0, 0.4);
+  transition: transform 0.9s var(--expo);
+}
+.sm-main .shot {
+  border: 0;
+  border-radius: 0;
+}
+.sm-main .shot img {
+  transform: scale(1);
+}
+.show:hover .sm-main {
+  transform: translateY(-8px) scale(1.01);
+}
+.sm-sub {
+  position: absolute;
+  bottom: 0;
+  width: 38%;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--card);
+  box-shadow: 0 26px 50px -18px rgba(0, 0, 0, 0.5);
+  transition: transform 0.9s var(--expo);
+}
+.sm-sub img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+.sm-sub.s1 {
+  left: -4%;
+}
+.sm-sub.s2 {
+  right: -2%;
+  bottom: 3%;
+  width: 34%;
+}
+.show:hover .sm-sub.s1 {
+  transform: translate(-10px, 8px) rotate(-2deg);
+}
+.show:hover .sm-sub.s2 {
+  transform: translate(10px, -8px) rotate(2deg);
+}
+.list-label {
+  position: relative;
+  z-index: 2;
+  padding: 10vh var(--pad) 18px;
+}
+
+.list {
+  position: relative;
+  z-index: 2;
+  border-top: 1px solid var(--line);
+}
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 70px 1.7fr 1.2fr 80px 40px;
+  gap: 20px;
+  align-items: center;
+  padding: 30px var(--pad);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+.item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--ink);
+  transform: translateY(101%);
+  transition: transform 0.55s var(--expo);
+}
+.item > * {
+  position: relative;
+  transition: color 0.4s var(--ease);
+}
+.item:hover::before {
+  transform: none;
+}
+.item:hover > * {
+  color: var(--paper);
+}
+.item h3 {
+  font-size: clamp(28px, 4.6vw, 72px);
+  font-weight: 500;
+  letter-spacing: -0.055em;
+  line-height: 1;
+}
+.item .tags {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.item .tags span {
+  font:
+    500 10px "JetBrains Mono",
+    monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border: 1px solid currentColor;
+  border-radius: 99px;
+  padding: 4px 10px;
+  opacity: 0.8;
+}
+.item .arrow {
+  font-size: 26px;
+  text-align: right;
+}
+.peek {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  width: 360px;
+  aspect-ratio: 16 / 10;
+  border-radius: 10px;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transform: scale(0.6);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 80px -20px rgba(0, 0, 0, 0.5);
+  background: var(--card);
+}
+.peek .shot {
+  height: 100%;
+  border: 0;
+  border-radius: 0;
+  aspect-ratio: auto;
+}
+.peek .poster b {
+  font-size: 90px;
+}

@@ -1,0 +1,7 @@
+dist
+coverage
+node_modules
+package-lock.json
+.playwright-mcp
+# Handlebars partials: {{ }} blocks inside <script> confuse the HTML formatter
+src/partials
