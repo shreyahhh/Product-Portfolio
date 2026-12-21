@@ -13,6 +13,7 @@ import {
   projects,
 } from "../../data/index.js";
 import { mediaHTML, projURL } from "../components/media.js";
+import { paths } from "../lib/paths.js";
 import { statsHTML } from "../components/stats.js";
 import { marquee } from "../components/marquee.js";
 import { manifesto } from "../components/manifesto.js";
@@ -33,11 +34,11 @@ const featuredHTML = () =>
 
 const pageIndexHTML = () =>
   [
-    ["01", "Work", "work.html", `${projects.length} projects`],
-    ["02", "Journey", "journey.html", "Stories and timeline"],
-    ["03", "About", "about.html", "How I think"],
-    ["04", "Lab", "lab.html", `${lab.length} experiments`],
-    ["05", "Contact", "contact.html", "Say hello"],
+    ["01", "Work", paths.work, `${projects.length} projects`],
+    ["02", "Journey", paths.journey, "Stories and timeline"],
+    ["03", "About", paths.about, "How I think"],
+    ["04", "Lab", paths.lab, `${lab.length} experiments`],
+    ["05", "Contact", paths.contact, "Say hello"],
   ]
     .map(
       ([n, title, href, sub]) =>

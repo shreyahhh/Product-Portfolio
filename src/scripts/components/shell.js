@@ -3,23 +3,25 @@ import { $ } from "../lib/dom.js";
 import { esc, pad } from "../lib/utils.js";
 import { applySpeed, html, page } from "../lib/env.js";
 import { lab, links, profile, projects } from "../../data/index.js";
+import { paths } from "../lib/paths.js";
 
 const NAV = [
-  ["Work", "work.html", projects.length],
-  ["Journey", "journey.html"],
-  ["About", "about.html"],
-  ["Lab", "lab.html", lab.length],
-  ["Contact", "contact.html"],
+  ["Work", paths.work, projects.length],
+  ["Journey", paths.journey],
+  ["About", paths.about],
+  ["Lab", paths.lab, lab.length],
+  ["Contact", paths.contact],
 ];
 
 function renderHeader() {
-  const fileName = location.pathname.split("/").pop() || "index.html";
-  const activeFor = page === "project" ? "work.html" : fileName;
+  // first URL segment, so /work/emote still highlights "Work" (and /work.html does too)
+  const section = "/" + (location.pathname.split("/")[1] || "").replace(/\.html$/, "");
+  const activeFor = page === "project" ? paths.work : section;
 
   const bar = document.createElement("header");
   bar.className = "bar";
   bar.innerHTML = `
-    <a class="logo" href="index.html" data-label="Home">Shreya<sup>PM</sup></a>
+    <a class="logo" href="${paths.home}" data-label="Home">Shreya<sup>PM</sup></a>
     <nav class="nav" id="nav">${NAV.map(([label, href, count]) => `<a href="${href}" data-label="${label}" class="${href === activeFor ? "on" : ""}">${label}${count ? `<sup>${pad(count)}</sup>` : ""}</a>`).join("")}</nav>
     <div class="tools">
       <button class="tog" id="t-theme" type="button" aria-pressed="false" aria-label="Toggle dark mode"><span>Dark</span><i></i></button>

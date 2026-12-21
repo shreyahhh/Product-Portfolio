@@ -2,6 +2,7 @@
 import { esc, hostOf, pad, txt } from "../../lib/utils.js";
 import { shotUrl } from "../../lib/assets.js";
 import { projects } from "../../../data/index.js";
+import { paths } from "../../lib/paths.js";
 import { mediaHTML, projURL } from "../../components/media.js";
 import { VIZ, VIZ_CAP } from "./viz-templates.js";
 
@@ -71,7 +72,7 @@ export function projectHTML(p, cs, idx) {
 
   return `
     <section class="proj-head">
-      <div class="proj-top label"><a href="work.html" data-label="Work">← All work</a><span><b>${pad(idx + 1)}</b> / ${pad(projects.length)} · ${p.year} · ${esc(p.kind)}</span></div>
+      <div class="proj-top label"><a href="${paths.work}" data-label="Work">← All work</a><span><b>${pad(idx + 1)}</b> / ${pad(projects.length)} · ${p.year} · ${esc(p.kind)}</span></div>
       <h1 class="proj-title split">${esc(p.title)}</h1>
       <div class="proj-info">
         <p class="tag rv">${esc(p.tagline)}</p>

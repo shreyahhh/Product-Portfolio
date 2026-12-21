@@ -1,6 +1,7 @@
 import { resolve } from "node:path";
 import { defineConfig } from "vite";
 import handlebars from "vite-plugin-handlebars";
+import { cleanUrls } from "./config/clean-urls.js";
 import { pages } from "./config/pages.js";
 
 const root = resolve(import.meta.dirname, "src");
@@ -17,6 +18,7 @@ export default defineConfig({
     },
   },
   plugins: [
+    cleanUrls(pages),
     handlebars({
       partialDirectory: resolve(root, "partials"),
       // per-page values for the shared <head>: title and description

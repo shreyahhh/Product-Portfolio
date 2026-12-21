@@ -41,12 +41,24 @@ Anything that can be a pure function lives in `lib/utils.js` or in a template mo
 
 To add a page:
 
-1. Add an entry to `config/pages.js`.
+1. Add an entry to `config/pages.js`, including its public `path` (for example `/colophon`).
 2. Copy an existing `src/*.html` file and change `data-page` and the `<main>` content.
 3. Create `src/scripts/pages/<name>.js` exporting `init()` and register it in `src/scripts/pages/index.js`.
-4. Add it to the `NAV` list in `src/scripts/components/shell.js` if it should be in the header.
+4. Add the path to `src/scripts/lib/paths.js`, and to the `NAV` list in `src/scripts/components/shell.js` if it should be in the header.
+5. If the path has a `:param` (like `/work/:slug`), add a matching rewrite to `vercel.json`.
 
 The tests fail until all of these agree.
+
+## Clean URLs
+
+The address bar shows `/work` and `/work/emote`, never `.html`.
+
+- **Links** are built from `src/scripts/lib/paths.js`, never from file names.
+- **Production (Vercel):** `cleanUrls` in `vercel.json` serves `work.html` at `/work` and redirects `/work.html` to it. A rewrite serves every `/work/<slug>` from the one `project.html` template.
+- **Dev and preview:** `config/clean-urls.js` is a small Vite plugin that does the same, using the `path` of each page in `config/pages.js`.
+- **Project page:** it reads the slug from the URL. An unknown slug redirects to `/work`, and an old `?p=<slug>` link is rewritten to the clean address.
+
+`tests/routes.test.js` checks that `paths.js`, `config/pages.js` and `vercel.json` agree.
 
 ## Styles
 

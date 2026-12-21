@@ -3,6 +3,7 @@ import { animate, utils } from "animejs";
 import { $ } from "../lib/dom.js";
 import { esc } from "../lib/utils.js";
 import { arrivedByCurtain, html, nomo, page } from "../lib/env.js";
+import { paths } from "../lib/paths.js";
 
 const labelHTML = (label) => esc(label.replace(/\.$/, "")) + "<em>.</em>";
 
@@ -61,7 +62,7 @@ export function initTransitions() {
     const href = a.getAttribute("href");
     if (!href || href.startsWith("#") || /^(https?:|mailto:|tel:)/.test(href)) return;
     e.preventDefault();
-    if (page === "home" && href === "index.html") {
+    if (page === "home" && href === paths.home) {
       scrollTo({ top: 0 });
       return;
     }

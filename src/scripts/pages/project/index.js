@@ -1,21 +1,19 @@
-/** One case-study template for every project: `project.html?p=<slug>`. */
+/** One case-study template for every project, served at /work/<slug>. */
 import { $, $$ } from "../../lib/dom.js";
 import { clamp, pad } from "../../lib/utils.js";
 import { curtainOut } from "../../core/transitions.js";
 import { observe, splitHeading } from "../../core/reveal.js";
 import { addScrollTick, requestScrollUpdate } from "../../core/scroll.js";
 import { cases, projects } from "../../../data/index.js";
+import { paths, projectPath, projectSlug } from "../../lib/paths.js";
 import { lightbox } from "../../components/lightbox.js";
 import { projectHTML } from "./sections.js";
 import { setBeat } from "./viz-animate.js";
 
-/** Index of the project named by `?p=`, falling back to the first. */
+/** Index of the project named by the URL, or -1 when the URL names none. */
 const currentIndex = () => {
-  const slug = new URLSearchParams(location.search).get("p");
-  return Math.max(
-    0,
-    projects.findIndex((p) => p.slug === slug),
-  );
+  const slug = projectSlug(location.pathname, location.search);
+  return projects.findIndex((p) => p.slug === slug);
 };
 
 /** Drive the pinned "film": which story beat is on screen follows the scroll position. */
@@ -53,7 +51,14 @@ function bindFilm(beatCount) {
 
 export function init() {
   const idx = currentIndex();
+  if (idx < 0) {
+    // no such project: show the list instead of someone else's case study
+    location.replace(paths.work);
+    return;
+  }
   const project = projects[idx];
+  // an old ?p=<slug> link: show the clean address instead
+  history.replaceState(null, "", projectPath(project.slug));
   const cs = cases[project.slug] || {};
   document.title = `${project.title} | Shreya`;
 

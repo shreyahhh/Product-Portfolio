@@ -64,15 +64,17 @@ All copy lives in [`src/data/`](src/data), not in the page code. Anything in `[s
 
 ## Pages
 
-| Page    | File                      | What it holds                                                                                                 |
-| ------- | ------------------------- | ------------------------------------------------------------------------------------------------------------- |
-| Home    | `src/index.html`          | Hero, selected work, manifesto, stats, page index                                                             |
-| Work    | `src/work.html`           | The best projects as a stack of big cards with real screens, plus an index list                               |
-| Project | `src/project.html?p=slug` | A full case study: numbers, scroll-driven film, screen-by-screen walkthrough, decisions and trade-offs, links |
-| Journey | `src/journey.html`        | Experience stories as stacking cards, plus a timeline                                                         |
-| About   | `src/about.html`          | Story, principles, toolkit, what fuels me                                                                     |
-| Lab     | `src/lab.html`            | Smaller builds, filterable                                                                                    |
-| Contact | `src/contact.html`        | Email and socials                                                                                             |
+| Page    | URL            | Source             | What it holds                                                                                                 |
+| ------- | -------------- | ------------------ | ------------------------------------------------------------------------------------------------------------- |
+| Home    | `/`            | `src/index.html`   | Hero, selected work, manifesto, stats, page index                                                             |
+| Work    | `/work`        | `src/work.html`    | The best projects as a stack of big cards with real screens, plus an index list                               |
+| Project | `/work/<slug>` | `src/project.html` | A full case study: numbers, scroll-driven film, screen-by-screen walkthrough, decisions and trade-offs, links |
+| Journey | `/journey`     | `src/journey.html` | Experience stories as stacking cards, plus a timeline                                                         |
+| About   | `/about`       | `src/about.html`   | Story, principles, toolkit, what fuels me                                                                     |
+| Lab     | `/lab`         | `src/lab.html`     | Smaller builds, filterable                                                                                    |
+| Contact | `/contact`     | `src/contact.html` | Email and socials                                                                                             |
+
+URLs never show `.html`. Old `.html` and `?p=` links still work and tidy themselves up. See [Clean URLs](docs/ARCHITECTURE.md#clean-urls).
 
 ## Deploy
 
